@@ -1,5 +1,5 @@
-const CACHE='umbrales-v1';
-const FILES=['./','index.html','manifest.webmanifest','css/styles.css','content/index.js','content/skills.js','content/baseline.js','content/missions.js',...['main','i18n','xp','storage','backup','audio','tests','radar','avatar','missions'].map(n=>`js/${n}.js`)];
+const CACHE='umbrales-v5';
+const FILES=['./','index.html','manifest.webmanifest','css/styles.css','icon.png',...[1,2,3,4,5,6,7].map(n=>`assets/avatar-${n}.webp`),'content/index.js','content/skills.js','content/baseline.js','content/missions.js',...['main','i18n','xp','storage','backup','audio','tests','radar','avatar','missions'].map(n=>`js/${n}.js`)];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(clients.claim()));
 // Red primero para recibir cambios; caché si no hay conexión.

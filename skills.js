@@ -1,2 +1,0 @@
-export const AXES = [['com','Comunicación','Communication'],['mind','Pensamiento','Thinking'],['char','Carácter','Character'],['people','Gente','People'],['body','Cuerpo','Body'],['life','Vida práctica','Practical life']];
-export const RANKS = [['Aprendiz','Apprentice',1,0,0],['Explorador','Explorer',10,25,15],['Practicante','Practitioner',20,35,25],['Competente','Capable',30,45,35],['Estratega','Strategist',42,55,45],['Referente','Role model',55,65,55],['Maestro de umbrales','Threshold master',68,75,65]];
