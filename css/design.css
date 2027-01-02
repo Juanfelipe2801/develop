@@ -28,3 +28,12 @@ main:has(.coach){display:block}main:has(.coach)>*{margin-bottom:var(--s2)}
 figcaption{padding:var(--s1) var(--s2);background:var(--card);text-align:center;font-size:var(--t1)}.empty{align-self:center;text-align:center;padding:var(--s3);color:#fff}
 .arrows{display:flex;justify-content:space-between;align-items:center}button.quiet{background:none;border:0;color:var(--mute)}
 .hist{display:flex;align-items:flex-end;gap:4px;height:64px}.hist i{flex:1;max-width:24px;background:var(--olive);border-radius:4px}
+.slide .pic.car{background:radial-gradient(ellipse at 50% 55%,var(--line),transparent 70%),var(--card);padding:var(--s2)}
+:root:not([data-theme=light]) .slide .pic.car{filter:drop-shadow(0 0 1px #ffffff80)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:48px;gap:var(--s2)}summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:10px;height:10px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg);transition:transform .25s;flex:none}details[open]>summary::after{transform:rotate(225deg)}
+.stack{display:grid;gap:var(--s2);padding-top:var(--s2)}details.card{display:block}
+nav button svg{transition:fill-opacity .25s,filter .25s;fill:currentColor;fill-opacity:0}nav button[aria-current=page] svg{fill-opacity:.25}
+nav i{animation:stretch .38s cubic-bezier(.3,1.4,.5,1)}
+@keyframes stretch{from{transform:translateX(calc(var(--from)*100%))}55%{transform:translateX(calc(var(--to)*100%)) scaleX(1.22)}}
+@media(prefers-reduced-motion:reduce){nav i{animation:none}}

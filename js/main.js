@@ -7,6 +7,7 @@ import {examView,examAct} from './exam.js';import {customView,customAct} from '.
 import {chapterView,chapterAct} from './chapter.js';
 import {welcome} from './welcome.js';import {setRoute} from './learn.js';
 import {carousel,dueCard,setStatus,skipStatus,slide,restore,statusSettings} from './status.js';
+import {tap,bounce,morph} from './motion.js';
 import {daily,XP} from './missions.js';import {ping} from './audio.js';
 import {BASE} from '../content/baseline.js';import {RANKS,AXES} from '../content/skills.js';import {WEEKLY,MONTHLY} from '../content/missions.js';
 const app=document.querySelector('#app'),nav=document.querySelector('#nav');
@@ -47,8 +48,8 @@ nav.hidden=!s.onboarded;if(!s.onboarded){app.className='';app.innerHTML=welcome(
 app.className=view;app.innerHTML=views[view]();const cur=TABS.indexOf(view==='test'?'home':view),label=[t('Hoy','Today'),t('Aprender','Learn'),'Radar',t('Ajustes','Settings')];
 nav.innerHTML=`<i style="--from:${prev};--to:${cur}"></i>`+TABS.map((v,i)=>`<button data-act="go:${v}" ${v===view?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${ICON[v]}"/></svg>${label[i]}</button>`).join('');
 // Entrada escalonada solo al cambiar de pantalla.
-if(shown!==view&&!globalThis.matchMedia?.('(prefers-reduced-motion:reduce)').matches)[...(app.children||[])].forEach(el=>el.animate?.([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:150,easing:'ease-out'}));
-prev=cur;shown=view;restore()}
+if(shown!==view&&!globalThis.matchMedia?.('(prefers-reduced-motion:reduce)').matches)[...(app.children||[])].forEach(el=>{el.style&&(el.style.transformOrigin=`${tap.x} ${tap.y}`);el.animate?.([{opacity:0,transform:'scale(.9)'},{opacity:1,transform:'none'}],{duration:220,easing:'cubic-bezier(.2,.9,.3,1.15)'})});
+morph(nav,prev,cur);prev=cur;shown=view;restore()}
 let step=1,timer;const NAMES={home:'hoy',learn:'aprender',test:'prueba',radar:'radar',more:'ajustes'};
 function go(p){const[v,x]=p.split('/');location.hash='/'+NAMES[v]+(x?'/'+x:'')}
 function route(){const[,n,x]=(location.hash||'').split('/');view=Object.keys(NAMES).find(k=>NAMES[k]===n)||'home';setRoute(x);scrollTo(0,0);render()}
@@ -61,7 +62,7 @@ if(a==='ob'){step=2;return render()}if(a==='obend'){s.onboarded=true;persist();r
 if(a==='pickfile')return document.querySelector('#file').click();
 const before=JSON.stringify([s.done,s.tests,s.rewards,s.weekly,s.custom]);if(a==='export'){s.lastExport=Date.now();exportData(s);persist();return render()}
 const xp0=s.xp;
-if(a==='slide')return slide(+act.split(':')[1]);
+if(a==='slide'){const n=+act.split(':')[1];bounce(n);return slide(n)}
 if(a==='st'){const[,k,x]=act.split(':');setStatus(s,k,x)}if(a==='stskip')skipStatus(s,act.split(':')[1]);
 if(a==='chk'||a==='final')chapterAct(s,a,act.split(':')[1]);
 if(a==='monthly'&&award(s,'mo'+dayKey().slice(0,7),400))ping(s.profile.muted);
